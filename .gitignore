@@ -1,0 +1,10 @@
+data/
+__pycache__/
+*.pyc
+PokeDeck-update.zip
+
+cloud/public/
+cloud/wrangler.json
+cloud/.wrangler/
+node_modules/
+PokeDeck-Windows.zip
