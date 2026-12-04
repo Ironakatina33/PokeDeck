@@ -5,7 +5,7 @@ async function api(action,data={}){let r=await fetch('/api/action',{method:'POST
 async function refresh(){let r=await fetch('/api/state',{headers:{'X-PokeDeck':token}});if(!r.ok)throw Error('Launcher indisponible');S=await r.json();$('#version').textContent=S.version||'1.1.0';$('#libcount').textContent=Object.values(S.records).filter(x=>x.ready).length;$('#profilename').textContent=S.profile.name;$('#jobcount').textContent=Object.values(S.jobs).filter(x=>x.state==='running').length||'';updateJobs();}
 function toast(s){let t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),5500)}
 const rec=g=>S.records[g.id]||{},ready=g=>rec(g).ready||g.kind==='web',get=i=>S.catalog.find(g=>g.id===i),hours=s=>s>=3600?(s/3600).toFixed(1)+' h':Math.floor((s||0)/60)+' min';
-function safeMedia(u){return typeof u==='string'&&/^https:\/\/(?:magickappy\.github\.io|raw\.githubusercontent\.com|rainbowdevs\.com|p-insurgence\.com|images\.squarespace-cdn\.com)\//.test(u)}
+function safeMedia(u){return typeof u==='string'&&/^https:\/\/(?:magickappy\.github\.io|raw\.githubusercontent\.com|rainbowdevs\.com|p-insurgence\.com|images\.squarespace-cdn\.com|www\.sphericalice\.com|www\.pokecommunity\.com)\//.test(u)}
 function art(g,src=g.image){return safeMedia(src)?`<img class="game-art" src="${esc(src)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:''}
 function dexNum(g){return '#'+String(S.catalog.indexOf(g)+1).padStart(3,'0')}
 function status(g){return S.running.includes(g.id)?'En jeu':ready(g)?'Prêt à jouer':g.repo?'Installation directe':g.direct?'Patch automatique':'À associer'}
