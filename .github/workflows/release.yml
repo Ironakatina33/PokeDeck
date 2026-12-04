@@ -1,9 +1,15 @@
 name: Publish PokéDeck update
 on:
   push:
+    branches: [main]
+    paths: ['version.json']
     tags: ['v*.*.*']
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: pokedeck-release
+  cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -17,7 +23,18 @@ jobs:
         with:
           node-version: '22'
       - run: node cloud/test_worker.mjs
-      - run: python make_release.py --tag "$GITHUB_REF_NAME"
-      - run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" PokeDeck-update.zip PokeDeck-Windows.zip --verify-tag --generate-notes
+      - run: node --check web/app.js
+      - name: Build and publish
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="v$(python -c 'import json; print(json.load(open("version.json"))["version"])')"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$TAG" != "$GITHUB_REF_NAME" ]]; then exit 1; fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already published; increment version.json for new updates."
+            exit 0
+          fi
+          python make_release.py --tag "$TAG"
+          gh release create "$TAG" PokeDeck-update.zip PokeDeck-Windows.zip --target "$GITHUB_SHA" --generate-notes --latest
