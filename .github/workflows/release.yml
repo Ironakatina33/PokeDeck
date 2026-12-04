@@ -44,9 +44,11 @@ jobs:
       - name: Build Windows executable
         shell: pwsh
         run: |
-          python -m pip install "pyinstaller>=6.11,<7"
+          python -m pip install "pyinstaller>=6.11,<7" "pywebview>=5.4,<7" "Pillow>=11,<13"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name PokeDeck --add-data "bundle;app" --hidden-import launcher --hidden-import patches --hidden-import friends_server --hidden-import picker desktop.py
+          python make_icon.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name PokeDeck --icon pokedeck.ico --add-data "pokedeck.ico;." --collect-all webview --add-data "bundle;app" --hidden-import launcher --hidden-import patches --hidden-import friends_server --hidden-import picker desktop.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Smoke-test packaged executable
         shell: pwsh
