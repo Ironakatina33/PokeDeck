@@ -242,7 +242,7 @@ class Handler(BaseHTTPRequestHandler):
  def log_message(self,*a):pass
  def reply(self,status,data,mime='application/json'):
   if not isinstance(data,bytes):data=json.dumps(data,ensure_ascii=False).encode()
-  self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https://magickappy.github.io https://raw.githubusercontent.com https://rainbowdevs.com https://p-insurgence.com https://images.squarespace-cdn.com; connect-src 'self'; frame-ancestors 'none'");self.end_headers();self.wfile.write(data)
+  self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https://magickappy.github.io https://raw.githubusercontent.com https://rainbowdevs.com https://p-insurgence.com https://images.squarespace-cdn.com https://www.sphericalice.com https://www.pokecommunity.com; connect-src 'self'; frame-ancestors 'none'");self.end_headers();self.wfile.write(data)
  def allowed(self):return self.headers.get('Host')==f'127.0.0.1:{self.server.server_port}'
  def do_GET(self):
   if not self.allowed():return self.reply(403,{'error':'Host interdit'})
