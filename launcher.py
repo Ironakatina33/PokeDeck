@@ -118,6 +118,12 @@ def jobstart(i,fn):
   except Exception as e:j.update(state='error',detail=str(e))
  threading.Thread(target=worker,daemon=True).start()
 def pick(kind):
+ if getattr(sys,'frozen',False):
+  with tempfile.TemporaryDirectory(dir=DATA) as td:
+   output=Path(td)/'selection.txt'
+   p=subprocess.run([sys.executable,'--internal-picker',kind,str(output)],timeout=300)
+   if p.returncode or not output.is_file():raise ValueError('Sélecteur de fichiers indisponible.')
+   return output.read_text(encoding='utf8')
  p=subprocess.run([sys.executable,str(ROOT/'picker.py'),kind],capture_output=True,text=True,encoding='utf8',timeout=300)
  if p.returncode:raise ValueError('Sélecteur de fichiers indisponible. Utilise le champ chemin manuel.')
  return p.stdout.strip()
@@ -229,7 +235,7 @@ def action(d):
  elif a=='quit':
   if RUN:raise ValueError('Ferme les jeux avant de quitter le launcher.')
   if any(j['state']=='running' for j in JOBS.values()):raise ValueError('Attends la fin des installations avant de quitter.')
-  threading.Thread(target=SERVER.shutdown,daemon=True).start()
+  pass # The HTTP handler shuts down only after sending the response.
  else:raise ValueError('Action inconnue')
  return {'ok':True}
 class Handler(BaseHTTPRequestHandler):
@@ -257,6 +263,8 @@ class Handler(BaseHTTPRequestHandler):
     else:result=None
    if result is None:result=action(d)
    self.reply(200,result)
+   if d.get('action')=='quit':
+    self.wfile.flush();threading.Thread(target=SERVER.shutdown,daemon=True).start()
   except Exception as e:self.reply(400,{'error':str(e)})
 def heartbeat():
  while True:
