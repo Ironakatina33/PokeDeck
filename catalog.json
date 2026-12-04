@@ -69,7 +69,13 @@
     "url": "https://www.pokecommunity.com/threads/382178/",
     "kind": "hack",
     "multi": "",
-    "color": "#b6a1ff"
+    "color": "#b6a1ff",
+    "author": "Skeli",
+    "mediaSource": "Présentation de Skeli sur PokéCommunity",
+    "gallery": [
+      "https://www.pokecommunity.com/attachments/unbound-webp.201815/?hash=3abf8286a690eda9ee08a9e8126d1b34"
+    ],
+    "image": "https://www.pokecommunity.com/attachments/unbound-webp.201815/?hash=3abf8286a690eda9ee08a9e8126d1b34"
   },
   {
     "id": "radical",
@@ -91,7 +97,13 @@
     "url": "https://github.com/Pokabbie/pokeemerald-rogue/releases",
     "kind": "hack",
     "multi": "",
-    "color": "#5ee2a5"
+    "color": "#5ee2a5",
+    "author": "Pokabbie",
+    "mediaSource": "Présentation de Pokabbie sur PokéCommunity",
+    "gallery": [
+      "https://www.pokecommunity.com/attachments/emerald16-webp.201967/?hash=ee70e7802ba499138d915d0c432f0346"
+    ],
+    "image": "https://www.pokecommunity.com/attachments/emerald16-webp.201967/?hash=ee70e7802ba499138d915d0c432f0346"
   },
   {
     "id": "blaze2",
@@ -293,10 +305,18 @@
     "platform": "GBA",
     "base": "FireRed",
     "desc": "Une région et une histoire originales.",
-    "url": "https://romhackguides.com/hacks/",
+    "url": "https://www.pokecommunity.com/threads/pok%C3%A9mon-gaia-version.326118/",
     "kind": "hack",
     "multi": "",
-    "guide": true
+    "guide": false,
+    "author": "Spherical Ice",
+    "mediaSource": "Galerie du créateur",
+    "gallery": [
+      "https://www.sphericalice.com/romhacking/hacks/gaia/screenshots/new_telmurk_swamp.png",
+      "https://www.sphericalice.com/romhacking/hacks/gaia/screenshots/mega.png",
+      "https://www.sphericalice.com/romhacking/hacks/gaia/screenshots/gaia.png"
+    ],
+    "image": "https://www.sphericalice.com/romhacking/hacks/gaia/screenshots/new_telmurk_swamp.png"
   },
   {
     "id": "rocket",
