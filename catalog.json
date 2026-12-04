@@ -13,7 +13,16 @@
     "output_sha": "842e8504399baa7b73114fe6d5653d5235f4564ff76d8c04ce0439b61767cc6b",
     "version": "1.0.9",
     "color": "#8a99ff",
-    "image": "https://magickappy.github.io/boundless-black-2/screenshots/01.webp"
+    "image": "https://magickappy.github.io/boundless-black-2/screenshots/01.webp",
+    "author": "magickappy",
+    "mediaSource": "Site du projet Boundless Black 2",
+    "gallery": [
+      "https://magickappy.github.io/boundless-black-2/screenshots/01.webp",
+      "https://magickappy.github.io/boundless-black-2/screenshots/02.webp",
+      "https://magickappy.github.io/boundless-black-2/screenshots/03.webp",
+      "https://magickappy.github.io/boundless-black-2/screenshots/04.png",
+      "https://magickappy.github.io/boundless-black-2/screenshots/05.png"
+    ]
   },
   {
     "id": "snap",
@@ -28,18 +37,28 @@
     "asset": "win64.*\\.zip$",
     "exe": "Snap64Recomp.exe",
     "color": "#65d8ae",
-    "image": "https://raw.githubusercontent.com/JackandBeans/Snap64Recomp/main/docs/logo.png"
+    "image": "https://raw.githubusercontent.com/JackandBeans/Snap64Recomp/main/docs/screenshots/04c-beach-widescreen-112.png",
+    "author": "JackandBeans",
+    "mediaSource": "Documentation du port Snap64Recomp",
+    "gallery": [
+      "https://raw.githubusercontent.com/JackandBeans/Snap64Recomp/main/docs/screenshots/04c-beach-widescreen-112.png",
+      "https://raw.githubusercontent.com/JackandBeans/Snap64Recomp/main/docs/screenshots/04-beach.png",
+      "https://raw.githubusercontent.com/JackandBeans/Snap64Recomp/main/docs/screenshots/05-tunnel.png",
+      "https://raw.githubusercontent.com/JackandBeans/Snap64Recomp/main/docs/screenshots/06-volcano.png",
+      "https://raw.githubusercontent.com/JackandBeans/Snap64Recomp/main/docs/screenshots/01t-title-119.png"
+    ]
   },
   {
     "id": "quetzal",
     "name": "Pokémon Quetzal",
     "platform": "GBA",
     "base": "Emerald",
-    "desc": "Explore une aventure Pokémon avec tes amis, selon les modes pris en charge par le jeu.",
+    "desc": "Explore Hoenn avec tes amis, des mécaniques modernisées, des Pokémon visibles dans le monde et de nombreux personnages jouables.",
     "url": "https://www.pokemonquetzal.app/en/",
     "kind": "hack",
     "multi": "Coop selon version",
-    "color": "#edb65f"
+    "color": "#edb65f",
+    "author": "Tenma"
   },
   {
     "id": "unbound",
@@ -102,7 +121,15 @@
     "desc": "Une aventure inédite dans la région de Naljo.",
     "url": "https://rainbowdevs.com/title/prism/",
     "kind": "hack",
-    "multi": ""
+    "multi": "",
+    "author": "RainbowDevs",
+    "mediaSource": "Galerie RainbowDevs",
+    "gallery": [
+      "https://rainbowdevs.com/wp-content/uploads/2023/02/bgb00010.png",
+      "https://rainbowdevs.com/wp-content/uploads/2023/02/bgb00040.png",
+      "https://rainbowdevs.com/wp-content/uploads/2020/01/bgb00087.png"
+    ],
+    "image": "https://rainbowdevs.com/wp-content/uploads/2023/02/bgb00010.png"
   },
   {
     "id": "clear",
@@ -551,7 +578,15 @@
     "desc": "Une longue aventure narrative indépendante.",
     "url": "https://rejuvenationgame.com/download",
     "kind": "fan",
-    "multi": ""
+    "multi": "",
+    "author": "Jan et l’équipe Rejuvenation",
+    "mediaSource": "Illustrations du site Rejuvenation",
+    "gallery": [
+      "https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/bfa833cc-ad91-4f13-89d7-3c71f09804a7/CG_Chapter10.png",
+      "https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/d559bc79-0d91-43b7-be28-368c09f8472d/CG_Chapter8.png",
+      "https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/5e6ffd96-de61-4bc5-b873-02f02d358ea0/CG_Chapter9.png"
+    ],
+    "image": "https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/bfa833cc-ad91-4f13-89d7-3c71f09804a7/CG_Chapter10.png"
   },
   {
     "id": "insurgence",
@@ -561,7 +596,15 @@
     "desc": "Une aventure indépendante et des Pokémon Delta.",
     "url": "https://p-insurgence.com/",
     "kind": "fan",
-    "multi": ""
+    "multi": "",
+    "author": "Équipe Insurgence",
+    "mediaSource": "Illustrations du site Insurgence",
+    "gallery": [
+      "https://p-insurgence.com/assets/img/torren.png",
+      "https://p-insurgence.com/assets/img/delta.png",
+      "https://p-insurgence.com/assets/img/mega.png"
+    ],
+    "image": "https://p-insurgence.com/assets/img/torren.png"
   },
   {
     "id": "mmo",
