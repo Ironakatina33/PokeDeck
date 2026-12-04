@@ -11,7 +11,7 @@ concurrency:
   group: pokedeck-release
   cancel-in-progress: false
 jobs:
-  release:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,41 @@ jobs:
           node-version: '22'
       - run: node cloud/test_worker.mjs
       - run: node --check web/app.js
-      - name: Build and publish
+      - run: python -m py_compile desktop.py
+  release:
+    needs: tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Package launcher files
+        shell: pwsh
+        run: |
+          python make_release.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m zipfile -e PokeDeck-update.zip bundle
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build Windows executable
+        shell: pwsh
+        run: |
+          python -m pip install "pyinstaller>=6.11,<7"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name PokeDeck --add-data "bundle;app" --hidden-import launcher --hidden-import patches --hidden-import friends_server --hidden-import picker desktop.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Smoke-test packaged executable
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD "exe-smoke-test.txt"
+          $p = Start-Process -FilePath "$PWD\dist\PokeDeck.exe" -ArgumentList "--self-test", "`"$report`"" -PassThru
+          if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw "Executable timed out" }
+          if (-not (Test-Path $report)) { throw "No smoke-test report" }
+          $result = Get-Content $report -Raw
+          Write-Host $result
+          if ($p.ExitCode -ne 0 -or $result.Trim() -ne 'ok') { throw "Executable smoke test failed" }
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -36,5 +70,4 @@ jobs:
             echo "Release already published; increment version.json for new updates."
             exit 0
           fi
-          python make_release.py --tag "$TAG"
-          gh release create "$TAG" PokeDeck-update.zip PokeDeck-Windows.zip --target "$GITHUB_SHA" --generate-notes --latest
+          gh release create "$TAG" dist/PokeDeck.exe PokeDeck-update.zip PokeDeck-Windows.zip --target "$GITHUB_SHA" --generate-notes --latest
