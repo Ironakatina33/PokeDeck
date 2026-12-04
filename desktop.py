@@ -64,7 +64,55 @@ def load_launcher(app):
         load_module(name,app/(name+'.py'))
     return load_module('pokedeck_runtime',app/'launcher.py')
 
+def run_desktop(app):
+    """Own the native WebView2 window and keep the existing loopback API."""
+    import ctypes
+    import webview
+    import webbrowser
+    try:ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('PokeDeck.DexArchives')
+    except Exception:pass
+    app.SERVER=app.ThreadingHTTPServer(('127.0.0.1',0),app.Handler)
+    url='http://127.0.0.1:'+str(app.SERVER.server_port)+'/'
+    server_thread=threading.Thread(target=app.SERVER.serve_forever,daemon=True)
+    server_thread.start()
+    threading.Thread(target=app.heartbeat,daemon=True).start()
+    try:
+        if app.S.get('hostmobile') and not app.ONLINE.get('server'):
+            try:app.host_mobile(bool(app.S['hostmobile'].get('lan')))
+            except OSError:pass
+        window=webview.create_window('PokéDeck — DEX Archives',url,width=1440,height=900,min_size=(900,600),background_color='#0b1417')
+        def before_show():
+            try:
+                from System.Drawing import Icon
+                window.native.Icon=Icon(str(Path(getattr(sys,'_MEIPASS',Path(__file__).parent))/'pokedeck.ico'))
+            except Exception:pass
+        def can_close():
+            if app.RUN or any(j.get('state')=='running' for j in app.JOBS.values()):
+                try:window.evaluate_js("toast('Ferme les jeux et attends la fin des installations avant de quitter.')")
+                except Exception:pass
+                return False
+            return True
+        def monitor():
+            server_thread.join()
+            try:window.destroy()
+            except Exception:pass
+        window.events.before_show+=before_show
+        window.events.closing+=can_close
+        try:
+            webview.start(monitor,gui='edgechromium',private_mode=True)
+        except Exception:
+            # Fallback for systems where the WebView2 runtime is missing.
+            webbrowser.open(url)
+            server_thread.join()
+    finally:
+        if server_thread.is_alive():app.SERVER.shutdown()
+        app.SERVER.server_close()
+        if app.FRIEND_SERVER:
+            app.FRIEND_SERVER.shutdown();app.FRIEND_SERVER.server_close()
+
 def self_test(output):
+    import webview
+    assert callable(webview.create_window)
     with tempfile.TemporaryDirectory() as td:
         setup(bundle(),Path(td))
         app=load_launcher(bundle())
@@ -88,7 +136,9 @@ def main():
     setup(bundle(),data)
     app=bootstrap.check()
     try:
-        load_launcher(app).main()
+        runtime=load_launcher(app)
+        if '--browser' in sys.argv:runtime.main()
+        else:run_desktop(runtime)
     except Exception:
         if app!=bundle():
             prev=bootstrap.read(bootstrap.POINTER,{}).get('previous','')
